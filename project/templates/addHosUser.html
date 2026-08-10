@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+{% block title %}Add hospital user{% endblock title %}
+{% block body %}
+<div class="container" style="max-width: 480px; padding-top: 40px;">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Add hospital user</h1>
+    <a href="/logoutadmin" class="btn-mb-outline">Logout</a>
+  </div>
+
+  {% include "message.html" %}
+
+  <div class="mb-card">
+    <form action="/addHospitalUser" method="post">
+      <label>Hospital code</label>
+      <input type="text" class="form-control" placeholder="e.g. BLR-014" name="hcode" required>
+
+      <label>Email</label>
+      <input type="email" class="form-control" placeholder="Enter hospital contact email" name="email" required>
+
+      <label>Password</label>
+      <input type="password" class="form-control" placeholder="Set a password" name="password" required>
+
+      <button type="submit" class="btn-mb-primary w-100 mt-2">Add hospital user</button>
+    </form>
+  </div>
+</div>
+{% endblock body %}

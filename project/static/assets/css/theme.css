@@ -1,0 +1,396 @@
+/* MedBed Manager -- clean clinical theme */
+
+:root {
+  --mb-primary: #0f6e56;
+  --mb-primary-dark: #085041;
+  --mb-accent: #185fa5;
+  --mb-accent-light: #e6f1fb;
+  --mb-success-bg: #eaf3de;
+  --mb-success-text: #3b6d11;
+  --mb-warning-bg: #faeeda;
+  --mb-warning-text: #854f0b;
+  --mb-danger-bg: #fcebeb;
+  --mb-danger-text: #a32d2d;
+  --mb-surface: #ffffff;
+  --mb-page-bg: #f4f7f6;
+  --mb-border: #e1e6e4;
+  --mb-text: #1f2a26;
+  --mb-text-muted: #6b7670;
+  --mb-radius: 10px;
+  --mb-radius-lg: 14px;
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--mb-page-bg);
+  color: var(--mb-text);
+  font-family: "Poppins", "Open Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-top: 64px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Top nav ---------- */
+.mb-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 64px;
+  background: var(--mb-surface);
+  border-bottom: 1px solid var(--mb-border);
+  z-index: 1000;
+}
+.mb-nav .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--mb-primary-dark);
+  margin-right: auto;
+}
+.mb-brand i {
+  font-size: 1.3rem;
+  color: var(--mb-primary);
+}
+.mb-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.mb-nav-links a {
+  color: var(--mb-text);
+  padding: 8px 14px;
+  border-radius: var(--mb-radius);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.mb-nav-links a:hover { background: var(--mb-page-bg); }
+.mb-nav-links a.active { color: var(--mb-primary); background: var(--mb-accent-light); }
+
+.mb-nav-cta {
+  background: var(--mb-primary);
+  color: #fff !important;
+  padding: 8px 16px;
+  border-radius: var(--mb-radius);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.mb-nav-cta:hover { background: var(--mb-primary-dark); color: #fff; }
+
+.mb-nav-dropdown { position: relative; }
+.mb-nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0; top: calc(100% + 6px);
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius);
+  min-width: 190px;
+  padding: 6px;
+  box-shadow: 0 8px 24px rgba(15, 40, 30, 0.08);
+}
+.mb-nav-dropdown:hover .mb-nav-dropdown-menu,
+.mb-nav-dropdown:focus-within .mb-nav-dropdown-menu { display: block; }
+.mb-nav-dropdown-menu a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.mb-nav-dropdown-menu a:hover { background: var(--mb-page-bg); }
+.mb-nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--mb-text);
+}
+
+@media (max-width: 900px) {
+  .mb-nav-links { display: none; }
+  .mb-nav-toggle { display: block; }
+  .mb-nav.open .mb-nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 64px; left: 0; right: 0;
+    background: var(--mb-surface);
+    border-bottom: 1px solid var(--mb-border);
+    padding: 8px 16px 16px;
+    gap: 2px;
+  }
+}
+
+/* ---------- Page header ---------- */
+.mb-page-header {
+  padding: 32px 0 20px;
+}
+.mb-page-header h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--mb-text);
+}
+.mb-page-header p {
+  color: var(--mb-text-muted);
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+}
+
+main { flex: 1; }
+
+/* ---------- Cards ---------- */
+.mb-card {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-lg);
+  padding: 24px;
+}
+.mb-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: var(--mb-text);
+}
+.mb-card-title i { color: var(--mb-primary); font-size: 1.15rem; }
+
+/* ---------- Forms ---------- */
+.mb-card label, .mb-field-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--mb-text-muted);
+  margin-bottom: 4px;
+  display: block;
+}
+.mb-card .form-control,
+.mb-card .form-select {
+  border-radius: var(--mb-radius);
+  border: 1px solid var(--mb-border);
+  padding: 9px 12px;
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+}
+.mb-card .form-control:focus,
+.mb-card .form-select:focus {
+  border-color: var(--mb-primary);
+  box-shadow: 0 0 0 3px var(--mb-accent-light);
+}
+
+.btn-mb-primary {
+  background: var(--mb-primary);
+  border: none;
+  color: #fff;
+  border-radius: var(--mb-radius);
+  padding: 10px 18px;
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+.btn-mb-primary:hover { background: var(--mb-primary-dark); color: #fff; }
+.btn-mb-outline {
+  background: transparent;
+  border: 1px solid var(--mb-border);
+  color: var(--mb-text);
+  border-radius: var(--mb-radius);
+  padding: 10px 18px;
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+.btn-mb-outline:hover { background: var(--mb-page-bg); }
+.btn-mb-danger {
+  background: var(--mb-danger-text);
+  border: none;
+  color: #fff;
+  border-radius: var(--mb-radius);
+  padding: 8px 14px;
+  font-weight: 500;
+  font-size: 0.88rem;
+}
+.btn-mb-danger:hover { opacity: 0.9; color: #fff; }
+
+/* ---------- Auth pages ---------- */
+.mb-auth-wrap {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+.mb-auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+.mb-auth-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--mb-accent-light);
+  color: var(--mb-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  margin: 0 auto 14px;
+}
+.mb-auth-card h1 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 4px;
+}
+.mb-auth-sub {
+  text-align: center;
+  color: var(--mb-text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 22px;
+}
+.mb-auth-footer {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.88rem;
+  color: var(--mb-text-muted);
+}
+.mb-auth-footer a { color: var(--mb-primary); font-weight: 500; }
+
+/* ---------- Badges / status ---------- */
+.mb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.mb-badge-success { background: var(--mb-success-bg); color: var(--mb-success-text); }
+.mb-badge-warning { background: var(--mb-warning-bg); color: var(--mb-warning-text); }
+.mb-badge-danger { background: var(--mb-danger-bg); color: var(--mb-danger-text); }
+
+/* ---------- Bed availability ---------- */
+.mb-hospital-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mb-hospital-card {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-lg);
+  padding: 14px 18px;
+}
+.mb-hospital-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.mb-hospital-name { font-weight: 600; font-size: 0.98rem; }
+.mb-hospital-code { color: var(--mb-text-muted); font-size: 0.82rem; }
+.mb-bed-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+.mb-bed-stat-num { font-size: 1.15rem; font-weight: 600; }
+.mb-bed-stat-label { font-size: 0.72rem; color: var(--mb-text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.mb-bed-stat-ok { color: var(--mb-success-text); }
+.mb-bed-stat-low { color: var(--mb-warning-text); }
+.mb-bed-stat-full { color: var(--mb-danger-text); }
+
+/* ---------- Data table ---------- */
+.mb-table-card {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-lg);
+  overflow: hidden;
+}
+.mb-table { width: 100%; border-collapse: collapse; margin: 0; }
+.mb-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--mb-text-muted);
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--mb-border);
+}
+.mb-table td {
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--mb-border);
+}
+.mb-table tbody tr:last-child td { border-bottom: none; }
+.mb-table tbody tr:hover { background: var(--mb-page-bg); }
+
+/* ---------- Detail / record list ---------- */
+.mb-detail-list { display: flex; flex-direction: column; }
+.mb-detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--mb-border);
+  font-size: 0.92rem;
+}
+.mb-detail-row:last-child { border-bottom: none; }
+.mb-detail-label { color: var(--mb-text-muted); }
+.mb-detail-value { font-weight: 500; text-align: right; }
+
+/* ---------- Alerts ---------- */
+.mb-alerts .alert {
+  border-radius: var(--mb-radius);
+  border: none;
+  font-size: 0.9rem;
+}
+
+/* ---------- Landing ---------- */
+.mb-hero {
+  background: var(--mb-surface);
+  border-bottom: 1px solid var(--mb-border);
+  padding: 56px 0;
+  text-align: center;
+}
+.mb-hero h1 { font-size: 2rem; font-weight: 600; margin-bottom: 10px; }
+.mb-hero p { color: var(--mb-text-muted); font-size: 1rem; max-width: 520px; margin: 0 auto 26px; }
+.mb-hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.mb-quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 36px 0;
+}
+.mb-quick-link {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-lg);
+  padding: 20px;
+  color: var(--mb-text);
+}
+.mb-quick-link:hover { border-color: var(--mb-primary); }
+.mb-quick-link i { font-size: 1.4rem; color: var(--mb-primary); margin-bottom: 10px; display: block; }
+.mb-quick-link-title { font-weight: 600; font-size: 0.98rem; margin-bottom: 4px; }
+.mb-quick-link-desc { font-size: 0.85rem; color: var(--mb-text-muted); }
+
+/* ---------- Footer ---------- */
+.mb-footer {
+  padding: 20px 0;
+  text-align: center;
+  color: var(--mb-text-muted);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--mb-border);
+  background: var(--mb-surface);
+}

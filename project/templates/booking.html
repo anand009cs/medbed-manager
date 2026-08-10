@@ -1,0 +1,105 @@
+{% extends 'layout.html' %}
+{% block title %}Book a bed{% endblock title %}
+{% block body %}
+
+<div class="container" style="padding-top: 32px; padding-bottom: 48px;">
+  <div class="mb-page-header" style="padding-top: 0;">
+    <h1>Book a bed</h1>
+    <p>Choose a hospital with availability and fill in the patient's details.</p>
+  </div>
+
+  {% include "message.html" %}
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="mb-card">
+        <div class="mb-card-title"><i class="bi bi-clipboard-plus"></i> Booking form</div>
+
+        <form action="/slotbooking" method="post">
+          <label>SRF ID</label>
+          <input type="text" class="form-control" name="srfid" value="{{ current_user.srfid }}" readonly required>
+
+          <label>Bed type</label>
+          <select id="bedtype" name="bedtype" class="form-select" required>
+            <option value="" selected disabled>Choose bed type</option>
+            <option value="NormalBed">Normal bed</option>
+            <option value="HICUBed">HICU bed</option>
+            <option value="ICUBed">ICU bed</option>
+            <option value="VENTILATORBed">Ventilator bed</option>
+          </select>
+
+          <label>Hospital code</label>
+          <select id="hcode" name="hcode" class="form-select" required>
+            <option value="" selected disabled>Select hospital code</option>
+            {% for i in query1 %}
+            <option value="{{ i.hcode }}">{{ i.hcode }} &mdash; {{ i.hname }}</option>
+            {% endfor %}
+          </select>
+          <div class="mb-3" style="margin-top: -10px; font-size: 0.78rem; color: var(--mb-text-muted);">
+            Check availability on the right before choosing a hospital.
+          </div>
+
+          <label>Oxygen level (SpO2)</label>
+          <input type="number" class="form-control" name="spo2" placeholder="e.g. 94" required>
+
+          <label>Patient name</label>
+          <input type="text" class="form-control" name="pname" placeholder="Full name" required>
+
+          <label>Patient phone number</label>
+          <input type="text" class="form-control" name="pphone" placeholder="10-digit phone number" required>
+
+          <label>Patient address</label>
+          <input type="text" class="form-control" name="paddress" placeholder="Address" required>
+
+          <button class="btn-mb-primary w-100 mt-2" type="submit">Book slot</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="mb-card-title"><i class="bi bi-building"></i> Available beds</div>
+      <div class="mb-hospital-list">
+        {% for post in query %}
+        {% set total = (post.normalbed or 0) + (post.hicubed or 0) + (post.icubed or 0) + (post.vbed or 0) %}
+        <div class="mb-hospital-card">
+          <div class="mb-hospital-card-top">
+            <div>
+              <div class="mb-hospital-name">{{ post.hname }}</div>
+              <div class="mb-hospital-code">{{ post.hcode }}</div>
+            </div>
+            {% if total == 0 %}
+            <span class="mb-badge mb-badge-danger">Full</span>
+            {% elif total <= 5 %}
+            <span class="mb-badge mb-badge-warning">Low</span>
+            {% else %}
+            <span class="mb-badge mb-badge-success">Available</span>
+            {% endif %}
+          </div>
+          <div class="mb-bed-stats">
+            <div>
+              <div class="mb-bed-stat-num {{ 'mb-bed-stat-full' if not post.normalbed else ('mb-bed-stat-low' if post.normalbed <= 3 else 'mb-bed-stat-ok') }}">{{ post.normalbed or 0 }}</div>
+              <div class="mb-bed-stat-label">Normal</div>
+            </div>
+            <div>
+              <div class="mb-bed-stat-num {{ 'mb-bed-stat-full' if not post.hicubed else ('mb-bed-stat-low' if post.hicubed <= 2 else 'mb-bed-stat-ok') }}">{{ post.hicubed or 0 }}</div>
+              <div class="mb-bed-stat-label">HICU</div>
+            </div>
+            <div>
+              <div class="mb-bed-stat-num {{ 'mb-bed-stat-full' if not post.icubed else ('mb-bed-stat-low' if post.icubed <= 2 else 'mb-bed-stat-ok') }}">{{ post.icubed or 0 }}</div>
+              <div class="mb-bed-stat-label">ICU</div>
+            </div>
+            <div>
+              <div class="mb-bed-stat-num {{ 'mb-bed-stat-full' if not post.vbed else ('mb-bed-stat-low' if post.vbed <= 1 else 'mb-bed-stat-ok') }}">{{ post.vbed or 0 }}</div>
+              <div class="mb-bed-stat-label">Ventilator</div>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="mb-card text-center text-muted">No hospitals have added bed data yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock body %}

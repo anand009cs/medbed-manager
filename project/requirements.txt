@@ -1,0 +1,8 @@
+ flask
+ mysqlclient
+ SQLAlchemy
+ flask-login
+ Flask-Mailman
+
+
+

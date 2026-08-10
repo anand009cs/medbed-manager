@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+{% block title %}Hospital data{% endblock title %}
+{% block body %}
+
+<div class="container" style="padding-top: 32px; padding-bottom: 48px;">
+  <div class="mb-page-header" style="padding-top: 0;">
+    <h1>Hospital data</h1>
+    <p>Hospital code: {{ current_user.hcode }}</p>
+  </div>
+
+  {% include "message.html" %}
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="mb-card">
+        <div class="mb-card-title"><i class="bi bi-pencil-square"></i> Add / update bed counts</div>
+        <form action="/addhospitalinfo" method="post">
+          <input type="hidden" name="hcode" value="{{ current_user.hcode }}">
+
+          <label>Hospital name</label>
+          <input type="text" class="form-control" name="hname" placeholder="Enter hospital name" required>
+
+          <label>Normal beds available</label>
+          <input type="number" class="form-control" name="normalbed" placeholder="0" required>
+
+          <label>HICU beds available</label>
+          <input type="number" class="form-control" name="hicubeds" placeholder="0" required>
+
+          <label>ICU beds available</label>
+          <input type="number" class="form-control" name="icubeds" placeholder="0" required>
+
+          <label>Ventilator beds available</label>
+          <input type="number" class="form-control" name="ventbeds" placeholder="0" required>
+
+          <button class="btn-mb-primary w-100 mt-2" type="submit">Save</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="mb-card-title"><i class="bi bi-clipboard-data"></i> Current data</div>
+      {% if postsdata %}
+      <div class="mb-card">
+        <div class="mb-detail-list">
+          <div class="mb-detail-row"><span class="mb-detail-label">Hospital code</span><span class="mb-detail-value">{{ postsdata.hcode }}</span></div>
+          <div class="mb-detail-row"><span class="mb-detail-label">Hospital name</span><span class="mb-detail-value">{{ postsdata.hname }}</span></div>
+          <div class="mb-detail-row"><span class="mb-detail-label">Normal beds</span><span class="mb-detail-value">{{ postsdata.normalbed }}</span></div>
+          <div class="mb-detail-row"><span class="mb-detail-label">HICU beds</span><span class="mb-detail-value">{{ postsdata.hicubed }}</span></div>
+          <div class="mb-detail-row"><span class="mb-detail-label">ICU beds</span><span class="mb-detail-value">{{ postsdata.icubed }}</span></div>
+          <div class="mb-detail-row"><span class="mb-detail-label">Ventilator beds</span><span class="mb-detail-value">{{ postsdata.vbed }}</span></div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+          <a href="/hedit/{{ postsdata.id }}" class="btn-mb-outline"><i class="bi bi-pencil me-1"></i> Edit</a>
+          <a href="/hdelete/{{ postsdata.id }}" class="btn-mb-danger" onclick="return confirm('Are you sure you want to delete this data?');"><i class="bi bi-trash me-1"></i> Delete</a>
+        </div>
+      </div>
+      {% else %}
+      <div class="mb-card text-center text-muted">No bed data added yet. Use the form to add your hospital's bed counts.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock body %}

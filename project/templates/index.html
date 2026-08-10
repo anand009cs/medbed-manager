@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+{% block title %}MedBed Manager{% endblock title %}
+{% block body %}
+
+<section class="mb-hero">
+  <div class="container">
+    <h1>Bangalore COVID bed booking</h1>
+    <p>Check live bed availability across partner hospitals and book a normal, HICU, ICU or ventilator bed in a few steps.</p>
+    <div class="mb-hero-actions">
+      <a href="/slotbooking" class="btn-mb-primary"><i class="bi bi-calendar-plus me-1"></i> Book a bed</a>
+      <a href="/pdetails" class="btn-mb-outline"><i class="bi bi-file-earmark-person me-1"></i> Check my booking</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  {% include "message.html" %}
+
+  <div class="mb-quick-links">
+    <a href="/slotbooking" class="mb-quick-link">
+      <i class="bi bi-plus-square"></i>
+      <div class="mb-quick-link-title">Available beds</div>
+      <div class="mb-quick-link-desc">See live bed counts by hospital and book a slot.</div>
+    </a>
+    <a href="/pdetails" class="mb-quick-link">
+      <i class="bi bi-file-earmark-person"></i>
+      <div class="mb-quick-link-title">Patient details</div>
+      <div class="mb-quick-link-desc">Look up a confirmed booking by your SRF ID.</div>
+    </a>
+    <a href="/trigers" class="mb-quick-link">
+      <i class="bi bi-clock-history"></i>
+      <div class="mb-quick-link-title">Operations log</div>
+      <div class="mb-quick-link-desc">Recent bed-count changes across hospitals.</div>
+    </a>
+    <a href="/hospitallogin" class="mb-quick-link">
+      <i class="bi bi-building"></i>
+      <div class="mb-quick-link-title">Hospital login</div>
+      <div class="mb-quick-link-desc">Update your hospital's bed availability.</div>
+    </a>
+  </div>
+</div>
+
+{% endblock body %}

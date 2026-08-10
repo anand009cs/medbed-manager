@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block title %}Update hospital data{% endblock title %}
+{% block body %}
+
+<div class="mb-auth-wrap">
+  <div class="mb-card mb-auth-card" style="max-width: 440px;">
+    <div class="mb-auth-icon"><i class="bi bi-pencil-square"></i></div>
+    <h1>Update hospital data</h1>
+    <p class="mb-auth-sub">{{ posts.hcode }}</p>
+
+    {% include "message.html" %}
+
+    <form action="/hedit/{{ posts.id }}" method="post">
+      <input type="hidden" name="hcode" value="{{ posts.hcode }}">
+
+      <label>Hospital name</label>
+      <input type="text" class="form-control" name="hname" value="{{ posts.hname }}" placeholder="Enter hospital name" required>
+
+      <label>Normal beds available</label>
+      <input type="number" class="form-control" name="normalbed" value="{{ posts.normalbed }}" required>
+
+      <label>HICU beds available</label>
+      <input type="number" class="form-control" name="hicubeds" value="{{ posts.hicubed }}" required>
+
+      <label>ICU beds available</label>
+      <input type="number" class="form-control" name="icubeds" value="{{ posts.icubed }}" required>
+
+      <label>Ventilator beds available</label>
+      <input type="number" class="form-control" name="ventbeds" value="{{ posts.vbed }}" required>
+
+      <button class="btn-mb-primary w-100 mt-2" type="submit">Update</button>
+    </form>
+  </div>
+</div>
+
+{% endblock body %}

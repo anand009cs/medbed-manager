@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block title %}Admin login{% endblock title %}
+{% block body %}
+<div class="mb-auth-wrap">
+  <div class="mb-card mb-auth-card">
+    <div class="mb-auth-icon"><i class="bi bi-shield-lock"></i></div>
+    <h1>Admin login</h1>
+    <p class="mb-auth-sub">Restricted to system administrators</p>
+
+    {% include "message.html" %}
+
+    <form action="/admin" method="post">
+      <label>Username</label>
+      <input type="text" class="form-control" placeholder="Enter your username" name="username" required>
+
+      <label>Password</label>
+      <input type="password" class="form-control" placeholder="Enter your password" name="password" required>
+
+      <button type="submit" class="btn-mb-primary w-100 mt-2">Log in</button>
+    </form>
+  </div>
+</div>
+{% endblock body %}

@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+{% block title %}Operations{% endblock title %}
+{% block body %}
+
+<div class="container" style="padding-top: 32px; padding-bottom: 48px; max-width: 960px;">
+  <div class="mb-page-header" style="padding-top: 0;">
+    <h1>Operations log</h1>
+    <p>Recent bed-count changes across hospitals.</p>
+  </div>
+
+  {% include "message.html" %}
+
+  <div class="mb-table-card">
+    <table class="mb-table">
+      <thead>
+        <tr>
+          <th>Hospital code</th>
+          <th>Normal</th>
+          <th>HICU</th>
+          <th>ICU</th>
+          <th>Ventilator</th>
+          <th>Action</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for post in query %}
+        <tr>
+          <td>{{ post.hcode }}</td>
+          <td>{{ post.normalbed }}</td>
+          <td>{{ post.hicubed }}</td>
+          <td>{{ post.icubed }}</td>
+          <td>{{ post.vbed }}</td>
+          <td>{{ post.querys }}</td>
+          <td>{{ post.date }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted">No operations recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock body %}
